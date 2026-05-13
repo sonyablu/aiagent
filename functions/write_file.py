@@ -1,4 +1,5 @@
 import os
+from google.genai import types
 
 schema_write_file = types.FunctionDeclaration(
     name="write_file",
@@ -15,8 +16,8 @@ schema_write_file = types.FunctionDeclaration(
                 description="Content to write to the file",
             ),
         },
+        required=["file_path", "content"],
     ),
-    required=["file_path", "content"],
 )
 
 def write_file(working_directory, file_path, content):

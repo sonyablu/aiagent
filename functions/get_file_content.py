@@ -1,5 +1,6 @@
 import os
 from config import MAX_CHARS
+from google.genai import types
 
 schema_get_file_content = types.FunctionDeclaration(
     name="get_file_content",
@@ -12,8 +13,8 @@ schema_get_file_content = types.FunctionDeclaration(
                 description="Path to the file whose content is to be retrieved, relative to the specified directory",
             ),
         },
+        required=["file_path"],
     ),
-    required=["file_path"],
 )
 
 def get_file_content(working_directory, file_path):

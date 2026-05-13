@@ -1,5 +1,6 @@
 import os
 import subprocess
+from google.genai import types
 
 schema_run_python_file = types.FunctionDeclaration(
     name="run_python_file",
@@ -17,8 +18,8 @@ schema_run_python_file = types.FunctionDeclaration(
                 description="Arguments to pass to the Python file",
             ),
         },
+        required=["file_path"],
     ),
-    required=["file_path"],
 )
 
 def run_python_file(working_directory, file_path, args=None):
